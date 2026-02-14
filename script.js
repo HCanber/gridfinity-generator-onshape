@@ -227,8 +227,8 @@ export const gridfinityBin = defineFeature(function(context is Context, id is Id
 
         annotation { 'Group Name' : 'Advanced Config', 'Collapsed By Default' : true }
         {
-            annotation { 'Name' : 'Wall Thicknes', 'UIHint' : [UIHint.REMEMBER_PREVIOUS_VALUE] }
-            isLength(definition.bodyWallThicknes, { (millimeter): BODY_WALL_THICKNESS_RANGE } as LengthBoundSpec);
+            annotation { 'Name' : 'Wall Thickness', 'UIHint' : [UIHint.REMEMBER_PREVIOUS_VALUE] }
+            isLength(definition.bodyWallThickness, { (millimeter): BODY_WALL_THICKNESS_RANGE } as LengthBoundSpec);
         }
     }
     {
@@ -503,15 +503,15 @@ function bodyHollowSketch(context is Context, definition is map, id is Id, base 
     var fingerSlideOffset = 0 * millimeter;
 
     if (definition.fingerSlide) {
-        fingerSlideOffset = max(0 * millimeter, Dims.topStackableLipWidth - definition.bodyWallThicknes);
+        fingerSlideOffset = max(0 * millimeter, Dims.topStackableLipWidth - definition.bodyWallThickness);
     }
 
     const offset = -baseCalculateOffset();
 
-    const initX = offset + definition.bodyWallThicknes;
-    const initY = offset + definition.bodyWallThicknes + fingerSlideOffset;
-    const endX  = offset - definition.bodyWallThicknes + (Dims.unitSize * definition.columns) - (Dims.unitSeparator * 2);
-    const endY  = offset - definition.bodyWallThicknes + (Dims.unitSize * definition.rows) - (Dims.unitSeparator * 2);
+    const initX = offset + definition.bodyWallThickness;
+    const initY = offset + definition.bodyWallThickness + fingerSlideOffset;
+    const endX  = offset - definition.bodyWallThickness + (Dims.unitSize * definition.columns) - (Dims.unitSeparator * 2);
+    const endY  = offset - definition.bodyWallThickness + (Dims.unitSize * definition.rows) - (Dims.unitSeparator * 2);
 
     skRectangle(sketch, 'rectangle', {
         'firstCorner': vector(initX, initY),
